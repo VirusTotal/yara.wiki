@@ -40,7 +40,37 @@ yr_scanner_create, and then use yr_scanner_define_XXX_variable on each of them
 for assigning the desired values to your variables. Each `YR_SCANNER` will can have
 a different value for some variable X.
 
-## Callback function
+## Compiler callback
+
+The `yr_compiler_set_callback` functions accepts a pointer to a callback function
+that YARA will call for notifying you about errors occurred during the compilation
+of your rules. In YARA 3.x the callback's definition was:
+
+```c
+void callback_function(
+    int error_level,
+    const char* file_name,
+    int line_number,
+    const char* message,
+    void* user_data)
+```
+
+In YARA 4.0 a new argument `const YR_RULE* rule` has been added:
+
+```c
+void callback_function(
+    int error_level,
+    const char* file_name,
+    int line_number,
+    const YR_RULE* rule,
+    const char* message,
+    void* user_data)
+```
+
+This new argument is a pointer to the rule containing the error, but it can be `NULL`
+if the error wasn't found within a rule definition.
+
+## Scanning callback function
 
 Programs receive information about matches found in the scanned data via a callback
 function. The program provides the callback function and YARA calls it whenever it
