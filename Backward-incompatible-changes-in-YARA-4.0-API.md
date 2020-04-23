@@ -131,3 +131,5 @@ int callback_function(
     }
 }
 ```
+
+Notice the extra argument `context` in the callback definition and how it is used with `yr_string_matches_foreach`.
