@@ -70,7 +70,7 @@ void callback_function(
 This new argument is a pointer to the rule containing the error, but it can be `NULL`
 if the error wasn't found within a rule definition.
 
-## Scanning callback function
+## Scanning callback
 
 Programs receive information about matches found in the scanned data via a callback
 function. The program provides the callback function and YARA calls it whenever it
