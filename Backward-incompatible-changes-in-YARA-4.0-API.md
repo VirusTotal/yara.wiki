@@ -95,9 +95,9 @@ int callback_function(
 ```
 
 Notice that the callback function now receives an additional argument
-`YR_SCAN_CONTEXT*`. This structure is opaque to the program, you shouldn't rely
-on the fields contained in the structure, but the context will be necessary for
-iterating the matches for a given string as will be shown below.
+`YR_SCAN_CONTEXT* context`. This structure is opaque to the program, you shouldn't 
+rely on the fields contained in the structure, but the context will be necessary 
+for iterating the matches for a given string as will be shown below.
 
 
 ## yr_string_matches_foreach
