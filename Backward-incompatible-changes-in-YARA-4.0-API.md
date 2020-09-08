@@ -33,11 +33,11 @@ If your program creates multiple instances of `YR_RULES` for the same compiled r
 and for each of those instances it calls `yr_rules_define_XXX_variable` for
 assigning different values to some variable X, it won't work as it used to be.
 In YARA 3.x each instance of `YR_RULES` holds its own set variables, but in YARA
-4.0 this there's a single `YR_RULES` per compiled rules. If your want to scan your
+4.0 there's a single `YR_RULES` per compiled rules. If you want to scan your
 data with the same compiled rules but only changing the values of some variables
 you need to create multiple `YR_SCANNER` structures for your `YR_RULES` using
 yr_scanner_create, and then use yr_scanner_define_XXX_variable on each of them
-for assigning the desired values to your variables. Each `YR_SCANNER` will can have
+for assigning the desired values to your variables. Each `YR_SCANNER` can have
 a different value for some variable X.
 
 ## Compiler callback
