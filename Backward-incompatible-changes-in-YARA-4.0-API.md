@@ -36,7 +36,7 @@ In YARA 3.x each instance of `YR_RULES` holds its own set of variables, but in Y
 4.0 there's a single `YR_RULES` per compiled rules. If you want to scan your
 data with the same compiled rules but only changing the values of some variables
 you need to create multiple `YR_SCANNER` structures for your `YR_RULES` using
-yr_scanner_create, and then use yr_scanner_define_XXX_variable on each of them
+`yr_scanner_create`, and then use `yr_scanner_define_XXX_variable` on each of them
 for assigning the desired values to your variables. Each `YR_SCANNER` can have
 a different value for some variable X.
 
