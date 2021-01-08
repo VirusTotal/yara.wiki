@@ -9,7 +9,7 @@ existing users, and the reason behind them.
 
 `YR_RULES` is a cornerstone structure in the YARA's API. This structure represents
 a set of YARA rules that has been compiled from their textual form. Instances
-of `YR_RULES` are created by calling the yr_compiler_get_rules function, and here
+of `YR_RULES` are created by calling the `yr_compiler_get_rules` function, and here
 comes the first change: while in YARA 2.x and 3.x this function returned a new
 instance of `YR_RULES` each time you called the function, in YARA 4.0.0 this structure
 is a singleton, all calls to `yr_compiler_get_rules` return the same `YR_RULES`
