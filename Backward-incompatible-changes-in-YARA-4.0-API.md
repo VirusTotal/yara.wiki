@@ -32,7 +32,7 @@ less than 1GB.
 If your program creates multiple instances of `YR_RULES` for the same compiled rules,
 and for each of those instances it calls `yr_rules_define_XXX_variable` for
 assigning different values to some variable X, it won't work as it used to be.
-In YARA 3.x each instance of `YR_RULES` holds its own set variables, but in YARA
+In YARA 3.x each instance of `YR_RULES` holds its own set of variables, but in YARA
 4.0 there's a single `YR_RULES` per compiled rules. If you want to scan your
 data with the same compiled rules but only changing the values of some variables
 you need to create multiple `YR_SCANNER` structures for your `YR_RULES` using
